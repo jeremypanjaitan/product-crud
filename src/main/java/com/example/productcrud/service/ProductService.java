@@ -1,6 +1,7 @@
 package com.example.productcrud.service;
 
 import com.example.productcrud.model.Product;
+import com.example.productcrud.model.User;
 import com.example.productcrud.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
@@ -16,19 +17,20 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-    public List<Product> findAll() {
-        return productRepository.findAll();
+    public List<Product> findAllByOwner(User owner) {
+        return productRepository.findByOwner(owner);
     }
 
-    public Optional<Product> findById(Long id) {
-        return productRepository.findById(id);
+    public Optional<Product> findByIdAndOwner(Long id, User owner) {
+        return productRepository.findByIdAndOwner(id, owner);
     }
 
     public Product save(Product product) {
         return productRepository.save(product);
     }
 
-    public void deleteById(Long id) {
-        productRepository.deleteById(id);
+    public void deleteByIdAndOwner(Long id, User owner) {
+        productRepository.findByIdAndOwner(id, owner)
+                .ifPresent(product -> productRepository.delete(product));
     }
 }
